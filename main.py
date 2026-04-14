@@ -347,9 +347,8 @@ def safe_replace(target: Path, new_file: Path) -> None:
         # 先把旧的挪到 .bak（同目录内 rename 通常原子）
         os.replace(str(target), str(backup))
 
-    # 再把新文件挪到目标位置
-    os.replace(str(new_file), str(target))
-
+    # 再把新文件拷贝到目标位置
+    shutil.copy2(str(new_file), str(target))
 
 def main():
     parser = argparse.ArgumentParser(description="ExpoAgentUpdater")
@@ -488,6 +487,7 @@ if __name__ == "__main__":
     logger.info("========== ExpoAgentUpdater Started ==========")
     try:
         main()
+        logger.info("========== ExpoAgentUpdater Finished ==========")
     except Exception as e:
         logger = logging.getLogger("ExpoAgentUpdater")
         logger.exception(f"Fatal error: {e}")
