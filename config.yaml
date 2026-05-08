@@ -1,0 +1,26 @@
+agent_path: ExpoAgent.exe
+agent_args: []
+working_dir: ""
+
+health_url: ""
+health_timeout_seconds: 5
+check_interval_seconds: 10
+max_consecutive_health_failures: 3
+
+restart_delay_seconds: 5-20
+max_restarts: 5
+restart_window_seconds: 300
+circuit_break_seconds: 300
+
+update_check_interval_seconds: 3600
+update_source: github
+github_repo: xiaodonghsu/WindowsScreenDeviceAgent
+release_url: ""
+download_backup_base: http://192.168.4.244/download/agent
+asset_names:
+  - ExpoAgent.exe
+  - ExpoAgent.zip
+
+timeout_seconds: 8
+download_timeout_seconds: 25
+log_dir: logs
